@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeAI - Analysis Results</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e5eff;
+            --primary-light: #f0f4ff;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --text-main: #1a1a1a;
+            --text-muted: #666;
+            --bg: #f8f9ff;
+            --white: #ffffff;
+            --card-shadow: 0 10px 30px rgba(30, 94, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        nav {
+            background: var(--white);
+            padding: 16px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .back-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header-section h1 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .header-section p {
+            color: var(--text-muted);
+        }
+
+        .score-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            margin-bottom: 32px;
+            border: 1px solid rgba(30, 94, 255, 0.05);
+        }
+
+        .score-circle {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary) var(--score-percent, 0%), #e0e7ff 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .score-circle::after {
+            content: '';
+            position: absolute;
+            inset: 15px;
+            background: var(--white);
+            border-radius: 50%;
+        }
+
+        .score-value {
+            position: relative;
+            z-index: 1;
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .breakdown-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .progress-bar-bg {
+            height: 8px;
+            background: #e0e7ff;
+            border-radius: 4px;
+            flex-grow: 1;
+            margin: 0 15px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 4px;
+            width: 0;
+            transition: width 1s ease-out;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-top: 32px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 32px;
+            border-radius: 24px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .card h3 {
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .keyword-tag {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 4px;
+        }
+
+        .keyword-tag.found {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .keyword-tag.low {
+            background: #fef9c3;
+            color: #854d0e;
+        }
+
+        .keyword-tag.missing {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .tip-item {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+            align-items: flex-start;
+        }
+
+        .tip-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .action-btns {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(30, 94, 255, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="logo">✨ ResumeAI</div>
+        <button class="back-btn" onclick="window.location.href='dashboard.html'">
+            <span>←</span> Back to Dashboard
+        </button>
+    </nav>
+
+    <main>
+        <div class="header-section">
+            <h1>Analysis Complete!</h1>
+            <p id="file-name">Your resume has been processed.</p>
+        </div>
+
+        <div class="score-card">
+            <div class="score-circle" id="score-circle">
+                <span class="score-value" id="score-text">0</span>
+            </div>
+            <div style="flex-grow: 1; max-width: 400px; padding-left: 40px;">
+                <h2 style="margin-bottom: 20px;">Overall Score</h2>
+                <div class="breakdown-grid" id="breakdown-grid">
+                    <!-- Dynamic -->
+                </div>
+            </div>
+        </div>
+
+        <div class="results-grid">
+            <div class="card">
+                <h3>🔍 Keyword Analysis</h3>
+                <div id="keywords-container">
+                    <!-- Dynamic -->
+                </div>
+            </div>
+            <div class="card">
+                <h3>💡 Improvement Tips</h3>
+                <div id="tips-container">
+                    <!-- Dynamic -->
+                </div>
+            </div>
+        </div>
+
+        <div class="action-btns">
+            <button class="btn-primary" onclick="window.location.href='dashboard.html'">Go to My Resumes</button>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const analysis = JSON.parse(localStorage.getItem('latestAnalysis'));
+            if (!analysis) {
+                window.location.href = 'dashboard.html';
+                return;
+            }
+
+            // Update UI
+            document.getElementById('file-name').textContent = `Analysis for: ${analysis.file_details.filename}`;
+
+            const score = analysis.score;
+            document.getElementById('score-text').textContent = score;
+            document.getElementById('score-circle').style.setProperty('--score-percent', score + '%');
+
+            // Breakdown
+            const breakdownGrid = document.getElementById('breakdown-grid');
+            Object.entries(analysis.breakdown).forEach(([key, val]) => {
+                const item = document.createElement('div');
+                item.className = 'breakdown-item';
+                item.style.marginBottom = '12px';
+                item.innerHTML = `
+                    <span style="font-size: 14px; font-weight: 500; text-transform: capitalize; width: 80px;">${key}</span>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: ${val}%"></div></div>
+                    <span style="font-size: 14px; font-weight: 700;">${val}%</span>
+                `;
+                breakdownGrid.appendChild(item);
+            });
+
+            // Keywords
+            const kwContainer = document.getElementById('keywords-container');
+            analysis.keywords.forEach(kw => {
+                const span = document.createElement('span');
+                span.className = `keyword-tag ${kw.status}`;
+                span.textContent = `${kw.name}${kw.count > 0 ? ' (' + kw.count + ')' : ''}`;
+                kwContainer.appendChild(span);
+            });
+
+            // Tips
+            const tipsContainer = document.getElementById('tips-container');
+            analysis.improvements.forEach((tip, idx) => {
+                const div = document.createElement('div');
+                div.className = 'tip-item';
+                div.innerHTML = `
+                    <div class="tip-icon">${idx + 1}</div>
+                    <p style="font-size: 14px;">${tip}</p>
+                `;
+                tipsContainer.appendChild(div);
+            });
+        });
+    </script>
+</body>
+
+</html>

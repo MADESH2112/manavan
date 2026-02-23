@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeAI - Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e5eff;
+            --primary-dark: #0d47d1;
+            --bg: #f8f9ff;
+            --white: #ffffff;
+            --text-main: #1a1a1a;
+            --text-muted: #666;
+            --shadow: 0 10px 30px rgba(30, 94, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        nav {
+            background: var(--white);
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--primary);
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            background: #e0e7ff;
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            padding: 8px 16px;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            color: #ef4444;
+            border-color: #ef4444;
+            background: #fff5f5;
+        }
+
+        .nav-icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1.5px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .nav-icon-btn:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+            background: #f0f4ff;
+        }
+
+        /* Main Content */
+        main {
+            padding: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .welcome-section {
+            margin-bottom: 40px;
+        }
+
+        .welcome-section h1 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .welcome-section p {
+            color: var(--text-muted);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 24px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(30, 94, 255, 0.05);
+        }
+
+        .stat-title {
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .action-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 24px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .upload-btn {
+            background: white;
+            color: var(--primary);
+            padding: 16px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.3s;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="logo">
+            <div class="logo-icon">✨</div>
+            <span>ResumeAI</span>
+        </div>
+        <div class="user-nav">
+            <a href="settings.html" class="nav-icon-btn" title="Settings">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path
+                        d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z">
+                    </path>
+                </svg>
+            </a>
+            <div class="user-info">
+                <span id="userName">User Name</span>
+                <div class="avatar" id="userInitial">U</div>
+            </div>
+            <button class="logout-btn" id="logoutBtn">Log Out</button>
+        </div>
+    </nav>
+
+    <main>
+        <div class="welcome-section animate">
+            <h1>Welcome back, <span id="welcomeName">User</span>! 👋</h1>
+            <p>Here's what's happening with your job search.</p>
+        </div>
+
+        <div class="stats-grid animate" style="animation-delay: 0.1s;">
+            <div class="stat-card">
+                <p class="stat-title">RESUMES ANALYZED</p>
+                <p class="stat-value">12</p>
+            </div>
+            <div class="stat-card">
+                <p class="stat-title">AVERAGE SCORE</p>
+                <p class="stat-value">84%</p>
+            </div>
+            <div class="stat-card">
+                <p class="stat-title">IMPROVEMENT TIPS</p>
+                <p class="stat-value">45</p>
+            </div>
+        </div>
+
+        <div class="action-card animate" style="animation-delay: 0.2s;">
+            <h2>Ready to improve your resume?</h2>
+            <p>Upload your latest version and get instant feedback with our AI analysis.</p>
+            <a href="#" class="upload-btn" id="uploadBtnLink">Upload Resume (PDF)</a>
+            <input type="file" id="resumeInput" accept=".pdf,.doc,.docx" style="display: none;">
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Try localStorage first, then URL hash as fallback (file:// protocol fix)
+            let userData = JSON.parse(localStorage.getItem('user'));
+
+            if (!userData) {
+                // Check URL hash for user data
+                const hash = window.location.hash;
+                if (hash && hash.startsWith('#user=')) {
+                    try {
+                        userData = JSON.parse(decodeURIComponent(hash.substring(6)));
+                        // Save to localStorage for future use
+                        localStorage.setItem('user', JSON.stringify(userData));
+                        // Clean up the URL
+                        history.replaceState(null, '', window.location.pathname);
+                    } catch (e) {
+                        console.error('Failed to parse user from URL:', e);
+                    }
+                }
+            }
+
+            if (!userData) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Populate User Info (safely handle null name)
+            const name = userData.name || userData.email.split('@')[0] || 'User';
+            document.getElementById('userName').textContent = name;
+            document.getElementById('welcomeName').textContent = name;
+            document.getElementById('userInitial').textContent = name.charAt(0).toUpperCase();
+
+            // Fetch Stats from Supabase
+            try {
+                const stats = await api.getUserStats(userData.id);
+                const statValues = document.querySelectorAll('.stat-value');
+                if (statValues.length >= 3) {
+                    statValues[0].textContent = stats.resumes_analyzed;
+                    statValues[1].textContent = stats.average_score + '%';
+                    statValues[2].textContent = stats.improvement_tips;
+                }
+            } catch (error) {
+                console.error('Failed to fetch stats:', error);
+            }
+
+            // Upload Functionality
+            const uploadBtnLink = document.getElementById('uploadBtnLink');
+            const resumeInput = document.getElementById('resumeInput');
+
+            if (uploadBtnLink && resumeInput) {
+                uploadBtnLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    resumeInput.click();
+                });
+
+                resumeInput.addEventListener('change', async (e) => {
+                    const file = e.target.files[0];
+                    if (!file) return;
+
+                    const originalText = uploadBtnLink.textContent;
+                    uploadBtnLink.textContent = 'Analyzing...';
+                    uploadBtnLink.style.opacity = '0.7';
+                    uploadBtnLink.style.pointerEvents = 'none';
+
+                    try {
+                        const result = await api.uploadResume(file, userData.id);
+                        localStorage.setItem('latestAnalysis', JSON.stringify(result.analysis));
+                        window.location.href = 'analysis.html';
+                    } catch (error) {
+                        alert(error.message || 'Upload failed');
+                        uploadBtnLink.textContent = originalText;
+                        uploadBtnLink.style.opacity = '1';
+                        uploadBtnLink.style.pointerEvents = 'auto';
+                    }
+                });
+            }
+
+            // Logout
+            document.getElementById('logoutBtn').addEventListener('click', () => {
+                localStorage.removeItem('user');
+                window.location.href = 'index.html';
+            });
+        });
+    </script>
+</body>
+
+</html>
